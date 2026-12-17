@@ -19,14 +19,23 @@ pip install torch==2.4.0 torchvision==0.19.0 --index-url https://download.pytorc
 pip install xformers==0.0.27.post2 av numpy pillow timm einops opencv-python pyyaml tqdm diffusers
 # paper model only
 pip install accelerate pyiqa
+# weight download
+pip install -U "huggingface_hub[cli]"
 ```
 
 `xformers` is optional for inference; DINOv2 uses it when it is installed.
 
 ### Weights
 
-All checkpoints are EMA weights only and live under `weights/`. Paths inside the configs are relative to the
-repository root, so the directory can be moved freely.
+The checkpoints are hosted on Hugging Face at [VCLab-PolyU/VOVR](https://huggingface.co/VCLab-PolyU/VOVR). Download
+them into `weights/` from the repository root:
+
+```bash
+hf download VCLab-PolyU/VOVR --local-dir weights
+```
+
+All checkpoints are EMA weights only. Paths inside the configs are relative to the repository root, so the directory
+can be moved freely.
 
 | File | Used by | Role |
 |---|---|---|
