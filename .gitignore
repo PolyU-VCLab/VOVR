@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+nohup.out
+PLAN.md
+results/
+weights/
+
+# training code, not released yet
+train_*.py
+compute_ae_latent_stats.py
+test_wan_ae_dataset_common.py
+scripts/
+tools/
+dataloaders/
+dinov3_gan/
+configs/dit_fcvae/
+configs/vae_configs/
+tae_bi/train_*.py
+tae_bi/data.py
+tae_bi/data_online.py
+third_party/dinov2/
+repro_paper/
