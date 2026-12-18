@@ -71,43 +71,43 @@
 
 <p align="center">
 
-<img src="assets/pipeline.svg" alt="DLoRAL Framework">
+<img src="assets/pipeline.svg" alt="VOVR Framework">
 
 </p>
 
-**Training**: A dynamic dual-stage training scheme alternates between optimizing temporal coherence (consistency stage) and refining high-frequency spatial details (enhancement stage) with smooth loss interpolation to ensure stability.
+**Architecture**: VOVR employs a **bidirectional video autoencoder** (AE) to capture both past and future temporal contexts. A restoration-oriented diffusion transformer (DiT) is conditioned on structural latents, semantic features from DINOv2, and motion cues from optical flow, all extracted from the low-quality (LQ) video.
 
-**Inference**: During inference, both C-LoRA and D-LoRA are merged into the frozen diffusion UNet, enabling one-step enhancement of low-quality inputs into high-quality outputs.
+**Training**: The DiT is trained from scratch on **purely visual data**, without relying on pretrained text-to-image or text-to-video diffusion backbones. 
+
+**Inference**: Given an LQ video, VOVR performs **one-step** restoration guided entirely by visual conditions, recovering fine-grained details while maintaining temporal coherence and fidelity to the input, without requiring text prompts.
 
 
 ## 🔧 Dependencies and Installation
 
 1. Clone repo
     ```bash
-    git clone https://github.com/yjsunnn/DLoRAL.git
-    cd DLoRAL
+    git clone https://github.com/yjsunnn/VOVR.git
+    cd VOVR
     ```
 
 2. Install dependent packages
     ```bash
-    conda create -n DLoRAL python=3.10 -y
-    conda activate DLoRAL
-    pip install -r requirements.txt
-    # mim install mmedit and mmcv
-    pip install openmim
-    mim install mmcv-full
-    pip install mmedit
+    conda create -n VOVR python=3.10 -y
+    conda activate VOVR
+    pip install torch==2.4.0 torchvision==0.19.0 --index-url https://download.pytorch.org/whl/cu121
+    pip install xformers==0.0.27.post2 av numpy pillow timm einops opencv-python pyyaml tqdm diffusers
+    # paper model only
+    pip install accelerate pyiqa
     ```
 
-3. Download Models 
-#### Dependent Models
-* [RAM](https://huggingface.co/spaces/xinyu1205/recognize-anything/blob/main/ram_swin_large_14m.pth) --> put into **/path/to/DLoRAL/preset/models/ram_swin_large_14m.pth**
-* [DAPE](https://drive.google.com/file/d/1KIV6VewwO2eDC9g4Gcvgm-a0LDI7Lmwm/view?usp=drive_link) --> put into **/path/to/DLoRAL/preset/models/DAPE.pth**
-* [Pretrained Weights](https://drive.google.com/file/d/1C2TLERta3a-PkoMpqQhHoM_S54pNEASO/view?usp=drive_link) --> put into **/path/to/DLoRAL/preset/models/checkpoints/model.pkl**
-  - If your goal is to reproduce the results from the paper, we recommend using this version of the [weights](https://drive.google.com/file/d/1ycreq0wxmqVUaN3ORQXJfCtqDyD7RlUV/view?usp=drive_link) instead.
+3. Download the weights from [Hugging Face](https://huggingface.co/VCLab-PolyU/VOVR) into `weights/`
+    ```bash
+    pip install -U "huggingface_hub[cli]"
+    hf download VCLab-PolyU/VOVR --local-dir weights
+    ```
 
 
-Each path can be modified according to its own requirements, and the corresponding changes should also be applied to the command line and the code.
+
 
 ## 🖼️ Quick Inference
 For Real-World Video Super-Resolution:
