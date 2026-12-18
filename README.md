@@ -100,66 +100,81 @@
     pip install accelerate pyiqa
     ```
 
-3. Download the weights from [Hugging Face](https://huggingface.co/VCLab-PolyU/VOVR) into `weights/`
-    ```bash
-    pip install -U "huggingface_hub[cli]"
-    hf download VCLab-PolyU/VOVR --local-dir weights
-    ```
+3. Download the pretrained weights
 
+   We recommend **VOVR-Fast** for your own videos. Run the following commands from the repository root to download the [weights](https://huggingface.co/VCLab-PolyU/VOVR/tree/main/release) for both decoders. To reproduce the paper, skip this step and go to [Paper reproduction](#paper-reproduction).
 
+   ```bash
+   pip install -U huggingface_hub
+   hf download VCLab-PolyU/VOVR --include "release/*" --local-dir weights
+   ```
 
+## 🎬 Quick inference
 
-## 🖼️ Quick Inference
-For Real-World Video Super-Resolution:
+**4× super-resolution** · Replace `input.mp4` with your video. VOVR-Fast saves the result to `results/input.mp4`.
 
+```bash
+python inference.py --input input.mp4 --output_dir results/ --scale 4
 ```
-python src/test_DLoRAL.py     \
---pretrained_model_path yujingsun/stable-diffusion-2-1-base     \
---ram_ft_path /path/to/DLoRAL/preset/models/DAPE.pth     \
---ram_path '/path/to/DLoRAL/preset/models/ram_swin_large_14m.pth'     \
---merge_and_unload_lora False     \
---process_size 512     \
---pretrained_model_name_or_path yujingsun/stable-diffusion-2-1-base     \
---vae_encoder_tiled_size 4096     \
---load_cfr     \
---pretrained_path /path/to/DLoRAL/preset/models/checkpoints/model.pkl     \
---stages 1     \
--i /path/to/input_videos/     \
--o /path/to/results
+
+**Finer details** · Add `--decoder fc` to use the full decoder. It runs more slowly and uses the weights you already downloaded.
+
+```bash
+python inference.py --input input.mp4 --output_dir results_fc/ --scale 4 --decoder fc
 ```
+
+**Original resolution** · Use `--scale 1` to restore a video without upscaling.
+
+```bash
+python inference.py --input input.mp4 --output_dir results_1x/ --scale 1
+```
+
+For batch processing, set `--input` to a directory of videos or a directory containing one PNG frame folder per video.
+
+## Paper reproduction
+
+<details>
+<summary>Download the original checkpoints and run the benchmark protocols</summary>
+
+Download the [paper checkpoints](https://huggingface.co/VCLab-PolyU/VOVR/tree/main/paper) and optical flow weights. The VOVR-Fast download is optional for these experiments.
+
+```bash
+pip install -U huggingface_hub
+hf download VCLab-PolyU/VOVR --include "paper/*" "common/*" --local-dir weights
+```
+
+Replace each input path with your dataset directory. Run the command for the benchmark you want to evaluate.
+
+```bash
+# UDM10 and SPMCS (4×, tiled)
+python inference.py --model paper --paper_mode tiled --input inputs/UDM10/ --output_dir results/UDM10/ --scale 4
+python inference.py --model paper --paper_mode tiled --input inputs/SPMCS/ --output_dir results/SPMCS/ --scale 4
+
+# RealVSR (original resolution, tiled)
+python inference.py --model paper --paper_mode tiled --input inputs/RealVSR/ --output_dir results/RealVSR/ --scale 1
+
+# VideoLQ (4×, 512 × 512 center crop)
+python inference.py --model paper --paper_mode centercrop --input inputs/VideoLQ/ --output_dir results/VideoLQ/ --scale 4
+```
+
+</details>
 
 ## ⚙️ Training
-For Real-World Video Super-Resolution:
 
-```
-bash train_scripts.sh
-```
+Training code has yet to be released.
 
-Some key parameters and corresponding meaning:
-Param | Description | Example Value
---- | --- | ---
-`--quality_iter` | Number of steps for the initial switch from consistency to quality stage | `5000`
-`--quality_iter_1_final` | Number of steps required to switch from the quality stage to the consistency stage | `13000`
-`--quality_iter_2` | Relative number of steps after `quality_iter_1_final` to switch back to the quality stage (actual switch happens at `quality_iter_1_final + quality_iter_2`) | `5000`
-`--lsdir_txt_path` | Dataset path for the first stage | `"/path/to/your/dataset"`
-`--pexel_txt_path` | Dataset path for the second stage | `"/path/to/your/dataset"`
+## 💬 Contact
 
+For questions about VOVR, contact [Yujing Sun](mailto:yujingsun1999@gmail.com).
 
+## 📖 Citation
 
-## 💬 Contact:
-If you have any problem (not only about DLoRAL, but also problems regarding to burst/video super-resolution), please feel free to contact me at yujingsun1999@gmail.com
+If you use VOVR in your research, please cite our paper.
 
-### Citations
-If our code helps your research or work, please consider citing our paper.
-The following are BibTeX references:
-
-```
-@misc{sun2025onestepdiffusiondetailrichtemporally,
-      title={One-Step Diffusion for Detail-Rich and Temporally Consistent Video Super-Resolution}, 
-      author={Yujing Sun and Lingchen Sun and Shuaizheng Liu and Rongyuan Wu and Zhengqiang Zhang and Lei Zhang},
-      year={2025},
-      eprint={2506.15591},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2506.15591}, 
+```bibtex
+@misc{sun2026vovr,
+  title  = {{VOVR}: Effective Vision-Only Video Restoration},
+  author = {Sun, Yujing and Wu, Rongyuan and Sun, Lingchen and Liu, Shuaizheng and Zhang, Zhengqiang and Zhang, Lei},
+  year   = {2026}
 }
+```
