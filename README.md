@@ -1,5 +1,5 @@
 <div align="center">
-<h2>VOVR: Effective Vision-Only Video Restoration</h2>
+<h1><img src="assets/logo.svg" alt="" width="96" height="64" align="middle"> VOVR: Effective Vision-Only Video Restoration</h1>
 
 [Yujing Sun](https://yjsunnn.github.io/)<sup>1,2, *</sup> | 
 [Rongyuan Wu](https://scholar.google.com/citations?user=A-U8zE8AAAAJ&hl=zh-CN)<sup>1,2</sup> | 
