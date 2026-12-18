@@ -2,8 +2,8 @@
 <h1><img src="assets/vovr-header.svg" width="744" alt="VOVR: Effective Vision-Only Video Restoration"></h1>
 
 [Yujing Sun](https://yjsunnn.github.io/)<sup>1,2, *</sup> | 
-[Rongyuan Wu](https://scholar.google.com/citations?user=A-U8zE8AAAAJ&hl=zh-CN)<sup>1,2</sup> | 
-[Lingchen Sun](https://scholar.google.com/citations?hl=zh-CN&tzom=-480&user=ZCDjTn8AAAAJ)<sup>1,2, *</sup> | 
+[Rongyuan Wu](https://scholar.google.com/citations?user=A-U8zE8AAAAJ&hl=zh-CN)<sup>1,2</sup>, *</sup> | 
+[Lingchen Sun](https://scholar.google.com/citations?hl=zh-CN&tzom=-480&user=ZCDjTn8AAAAJ)<sup>1,2 | 
 [Shuaizheng Liu](https://scholar.google.com/citations?user=wzdCc-QAAAAJ&hl=en)<sup>1,2</sup> | 
 [Zhengqiang Zhang](https://scholar.google.com.tw/citations?user=UX26wSMAAAAJ&hl=en)<sup>1,2</sup> | 
 [Lei Zhang](https://www4.comp.polyu.edu.hk/~cslzhang)<sup>1,2</sup>
@@ -45,15 +45,15 @@
 
 - **2026.12.17**: The repo is released. The inference code and pretrained weights are available.
 
-:star: If DLoRAL is helpful to your videos or projects, please help star this repo. Thanks! :hugs:
+:star: If VOVR is helpful to your videos or projects, please help star this repo. Thanks! :hugs:
 
 😊 You may also want to check our relevant works:
 
-1. **DLoRAL (NIPS2025)** [Paper](https://arxiv.org/abs/2506.15591) | [Code](https://github.com/yjsunnn/DLoRAL)  
+1. **DLoRAL (NeurIPS 2025)** [Paper](https://arxiv.org/abs/2506.15591) | [Code](https://github.com/yjsunnn/DLoRAL)  
 
    One-Step Diffusion for Detail-Rich and Temporally Consistent Video Super-Resolution.
 
-2. **VOSR (CVPR2026)** [Paper](https://arxiv.org/abs/2604.03225) | [Code](https://github.com/cswry/VOSR)  
+2. **VOSR (CVPR 2026)** [Paper](https://arxiv.org/abs/2604.03225) | [Code](https://github.com/cswry/VOSR)  
 
    A Vision-Only Generative Model for Image Super-Resolution.
 
@@ -115,14 +115,14 @@
 
 ## 🎬 Quick inference
 
-**Fast super-resolution** · Use recommended **VOVR-Fast** to generate good VSR results efficiently.
+**🚀 Fast super-resolution** · Use recommended **VOVR-Fast** to generate good VSR results efficiently.
 
 ```bash
 python inference.py --input input.mp4 --output_dir results/ --scale 4
 # For batch processing, set `--input` to a directory of videos or a directory containing one PNG frame folder per video.
 ```
 
-**Finer details super-resolution** · Add `--decoder fc` to use the full decoder. It runs 50% slowly but generates finer details with a larger decoder.
+**✨ Finer-detail super-resolution** · Simply add `--decoder fc` to enable a larger VAE decoder, at roughly half the inference speed.
 
 ```bash
 python inference.py --input input.mp4 --output_dir results_fc/ --scale 4 --decoder fc
