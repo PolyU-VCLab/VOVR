@@ -36,44 +36,35 @@
 
 <p align="center">
 
-<img src="assets/visual_comparison_t2v_0504_3.pdf" alt="Visual Results">
-<img src="assets/visual_comparison_t2v_0504_2.pdf" alt="Visual Results">
+<img src="assets/visual_comparison_t2v_0504_3.svg" alt="Visual Results">
+<img src="assets/visual_comparison_t2v_0504_2.svg" alt="Visual Results">
 
 </p>
 
 ## ⏰ Update
 
-- **2025.10.16**: We update [**an improved version**](https://drive.google.com/file/d/1C2TLERta3a-PkoMpqQhHoM_S54pNEASO/view?usp=drive_link) of DLoRAL. Thanks [@Feynman1999](https://github.com/Feynman1999) for the bug fixes!
-- **2025.09.18**: DLoRAL is accepted by **NIPS2025** 🎉
-- **2025.07.14**: [**Colab demo**](https://colab.research.google.com/drive/1QAEn4uFe4GNqlJbogxxhdGFhzMr3rfGm?usp=sharing) is available. ✨ **No local GPU or setup needed** - just upload and enhance!
-- **2025.07.08**: The inference code and pretrained weights are available.
-- **2025.06.24**: The project page is available, including a brief 2-minute explanation video, more visual results and relevant researches.
-- **2025.06.17**: The repo is released.
+- **2026.12.17**: The repo is released. The inference code and pretrained weights are available.
 
 :star: If DLoRAL is helpful to your videos or projects, please help star this repo. Thanks! :hugs:
 
 😊 You may also want to check our relevant works:
 
-1. **OSEDiff (NIPS2024)** [Paper](https://arxiv.org/abs/2406.08177) | [Code](https://github.com/cswry/OSEDiff/)  
+1. **DLoRAL (NIPS2025)** [Paper](https://arxiv.org/abs/2506.15591) | [Code](https://github.com/yjsunnn/DLoRAL)  
 
-   Real-time Image SR algorithm that has been applied to the OPPO Find X8 series.
+   One-Step Diffusion for Detail-Rich and Temporally Consistent Video Super-Resolution.
 
-2. **PiSA-SR (CVPR2025)** [Paper](https://arxiv.org/pdf/2412.03017) | [Code](https://github.com/csslc/PiSA-SR) 
+2. **VOSR (CVPR2026)** [Paper](https://arxiv.org/abs/2604.03225) | [Code](https://github.com/cswry/VOSR)  
 
-   Pioneering exploration of Dual-LoRA paradigm in Image SR.
-3. **TVT-SR (ICCV2025)** [Paper](https://arxiv.org/pdf/2507.20291) | [Code](https://github.com/Joyies/TVT)
-   
-   A compact VAE and compute-efficient UNet able to handle fine-grained structures.
+   A Vision-Only Generative Model for Image Super-Resolution.
 
-5. **Awesome Diffusion Models for Video Super-Resolution** [Repo](https://github.com/yjsunnn/Awesome-video-super-resolution-diffusion)
+3. **Awesome Diffusion Models for Video Super-Resolution** [Repo](https://github.com/yjsunnn/Awesome-video-super-resolution-diffusion)
 
    A curated list of resources for Video Super-Resolution (VSR) using Diffusion Models.
 
 ## 👀 TODO
-- [x] Release inference code.
-- [x] Colab demo for convenient test.
-- [x] Release training code.
-- [ ] Release training data.
+- [x] Release inference code and weights.
+- [ ] Huggingface demo for convenient test.
+- [ ] Release training code.
 
 
 ## 🌟 Overview Framework
