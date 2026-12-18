@@ -115,14 +115,14 @@
 
 ## 🎬 Quick inference
 
-**Fast super-resolution** · Replace `input.mp4` with your video. VOVR-Fast saves the result to `results/input.mp4`.
+**Fast super-resolution** · Use recommended **VOVR-Fast** to generate good VSR results efficiently.
 
 ```bash
 python inference.py --input input.mp4 --output_dir results/ --scale 4
 # For batch processing, set `--input` to a directory of videos or a directory containing one PNG frame folder per video.
 ```
 
-**Finer details super-resolution** · Add `--decoder fc` to use the full decoder. It runs 50% slowly but generates finer details with full decoder.
+**Finer details super-resolution** · Add `--decoder fc` to use the full decoder. It runs 50% slowly but generates finer details with a larger decoder.
 
 ```bash
 python inference.py --input input.mp4 --output_dir results_fc/ --scale 4 --decoder fc
