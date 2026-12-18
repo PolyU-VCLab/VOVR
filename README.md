@@ -102,7 +102,7 @@
 
 3. Download the pretrained weights
 
-   We recommend **VOVR-Fast** for your own videos. Run the following commands from the repository root to download the [weights](https://huggingface.co/VCLab-PolyU/VOVR/tree/main/release) for both decoders. To reproduce the paper, skip this step and go to [Paper reproduction](#paper-reproduction).
+   We recommend **VOVR-Fast** for your own videos. Run the following commands from the repository root to download the [weights](https://huggingface.co/VCLab-PolyU/VOVR/tree/main/release). To reproduce the paper, skip this step and go to [Paper reproduction](#paper-reproduction).
 
    ```bash
    pip install -U huggingface_hub
