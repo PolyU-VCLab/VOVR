@@ -96,54 +96,40 @@
     conda activate VOVR
     pip install torch==2.4.0 torchvision==0.19.0 --index-url https://download.pytorch.org/whl/cu121
     pip install xformers==0.0.27.post2 av numpy pillow timm einops opencv-python pyyaml tqdm diffusers
-    # paper model only
     pip install accelerate pyiqa
     ```
 
 3. Download the pretrained weights
 
-   We recommend **VOVR-Fast** for your own videos. Run the following commands from the repository root to download the [weights](https://huggingface.co/VCLab-PolyU/VOVR/tree/main/release). To reproduce the paper, skip this step and go to [Paper reproduction](#paper-reproduction).
+   We recommend **VOVR-Fast** for your own videos. Run the following commands from the repository root to download the [weights](https://huggingface.co/VCLab-PolyU/VOVR/tree/main/release). It further accelerates the encoder/decoder and omits the motion condition based on the paper version.
 
    ```bash
    pip install -U huggingface_hub
    hf download VCLab-PolyU/VOVR --include "release/*" --local-dir weights
    ```
+   If you want to reproduce the results in paper, use
+   ```bash
+    pip install -U huggingface_hub
+    hf download VCLab-PolyU/VOVR --include "paper/*" "common/*" --local-dir weights
+    ```
 
 ## 🎬 Quick inference
 
-**4× super-resolution** · Replace `input.mp4` with your video. VOVR-Fast saves the result to `results/input.mp4`.
+**Fast super-resolution** · Replace `input.mp4` with your video. VOVR-Fast saves the result to `results/input.mp4`.
 
 ```bash
 python inference.py --input input.mp4 --output_dir results/ --scale 4
+# For batch processing, set `--input` to a directory of videos or a directory containing one PNG frame folder per video.
 ```
 
-**Finer details** · Add `--decoder fc` to use the full decoder. It runs more slowly and uses the weights you already downloaded.
+**Finer details super-resolution** · Add `--decoder fc` to use the full decoder. It runs 50% slowly but generates finer details with full decoder.
 
 ```bash
 python inference.py --input input.mp4 --output_dir results_fc/ --scale 4 --decoder fc
+# For batch processing, set `--input` to a directory of videos or a directory containing one PNG frame folder per video.
 ```
 
-**Original resolution** · Use `--scale 1` to restore a video without upscaling.
-
-```bash
-python inference.py --input input.mp4 --output_dir results_1x/ --scale 1
-```
-
-For batch processing, set `--input` to a directory of videos or a directory containing one PNG frame folder per video.
-
-## Paper reproduction
-
-<details>
-<summary>Download the original checkpoints and run the benchmark protocols</summary>
-
-Download the [paper checkpoints](https://huggingface.co/VCLab-PolyU/VOVR/tree/main/paper) and optical flow weights. The VOVR-Fast download is optional for these experiments.
-
-```bash
-pip install -U huggingface_hub
-hf download VCLab-PolyU/VOVR --include "paper/*" "common/*" --local-dir weights
-```
-
-Replace each input path with your dataset directory. Run the command for the benchmark you want to evaluate.
+If you want to reproduce the results in paper, you could use commands below:
 
 ```bash
 # UDM10 and SPMCS (4×, tiled)
@@ -157,24 +143,9 @@ python inference.py --model paper --paper_mode tiled --input inputs/RealVSR/ --o
 python inference.py --model paper --paper_mode centercrop --input inputs/VideoLQ/ --output_dir results/VideoLQ/ --scale 4
 ```
 
-</details>
 
-## ⚙️ Training
-
-Training code has yet to be released.
 
 ## 💬 Contact
 
-For questions about VOVR, contact [Yujing Sun](mailto:yujingsun1999@gmail.com).
+If you have any problem (not only about VOVR, but also problems regarding to burst/video super-resolution), please feel free to contact me at yujingsun1999@gmail.com.
 
-## 📖 Citation
-
-If you use VOVR in your research, please cite our paper.
-
-```bibtex
-@misc{sun2026vovr,
-  title  = {{VOVR}: Effective Vision-Only Video Restoration},
-  author = {Sun, Yujing and Wu, Rongyuan and Sun, Lingchen and Liu, Shuaizheng and Zhang, Zhengqiang and Zhang, Lei},
-  year   = {2026}
-}
-```
