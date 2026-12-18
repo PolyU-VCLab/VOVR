@@ -1,147 +1,174 @@
-# V2V: one-step video super-resolution and restoration
+<div align="center">
+<h2>VOVR: Effective Vision-Only Video Restoration</h2>
 
-V2V restores and upscales real-world videos with a one-step latent diffusion transformer. A low-quality (LQ) clip is
-encoded into the latent space of a causal video VAE, a DiT distilled with GAN losses predicts the clean latent in a
-single forward pass, and a decoder turns it back into frames. Temporal attention is window-causal, so long videos are
-processed as a stream with a KV cache instead of in overlapping temporal windows.
+[Yujing Sun](https://yjsunnn.github.io/)<sup>1,2, *</sup> | 
+[Rongyuan Wu](https://scholar.google.com/citations?user=A-U8zE8AAAAJ&hl=zh-CN)<sup>1,2</sup> | 
+[Lingchen Sun](https://scholar.google.com/citations?hl=zh-CN&tzom=-480&user=ZCDjTn8AAAAJ)<sup>1,2, *</sup> | 
+[Shuaizheng Liu](https://scholar.google.com/citations?user=wzdCc-QAAAAJ&hl=en)<sup>1,2</sup> | 
+[Zhengqiang Zhang](https://scholar.google.com.tw/citations?user=UX26wSMAAAAJ&hl=en)<sup>1,2</sup> | 
+[Lei Zhang](https://www4.comp.polyu.edu.hk/~cslzhang)<sup>1,2</sup>
 
-This repository contains:
+<sup>1</sup>The Hong Kong Polytechnic University, <sup>2</sup>OPPO Research Institute
 
-- **release model** (default): the model we recommend using.
-- **paper model** (`--model paper`): the model and test protocol behind the paper's tables.
 
-## Installation
+</div>
 
-Tested with Python 3.10, CUDA 12.1 and an 80 GB A800. Install a CUDA build of PyTorch, then the rest:
+<div>
+    <h4 align="center">
+        <a href="TBD_project" target='_blank'>
+        <img src="https://img.shields.io/badge/💡-Project%20Page-gold">
+        </a>
+        <a href="TBD_arxiv" target='_blank'>
+        <img src="https://img.shields.io/badge/arXiv-2312.06640-b31b1b.svg">
+        </a>
+        </a>
+        </a>
+        <a href="https://github.com/yjsunnn/Awesome-video-super-resolution-diffusion" target="_blank">
+        <img src="https://img.shields.io/badge/GitHub-Awesome--VSR--Diffusion-181717.svg?logo=github&logoColor=white">
+        </a>
+        </a>
+        <a href="TBD_huggingface" target="_blank">
+        <img src="https://img.shields.io/badge/Colab%20Demo-F9AB00?style=flat&logo=googlecolab&logoColor=white">
+        </a>
+        <a href="https://github.com/yjsunnn/VOVR" target='_blank' style="text-decoration: none;"><img src="https://visitor-badge.laobi.icu/badge?page_id=yjsunnn/VOVR"></a>
+    </h4>
+</div>
 
-```bash
-pip install torch==2.4.0 torchvision==0.19.0 --index-url https://download.pytorch.org/whl/cu121
-pip install xformers==0.0.27.post2 av numpy pillow timm einops opencv-python pyyaml tqdm diffusers
-# paper model only
-pip install accelerate pyiqa
-# weight download
-pip install -U "huggingface_hub[cli]"
-```
+<p align="center">
 
-`xformers` is optional for inference; DINOv2 uses it when it is installed.
+<img src="assets/visual_comparison_t2v_0504_3.pdf" alt="Visual Results">
+<img src="assets/visual_comparison_t2v_0504_2.pdf" alt="Visual Results">
 
-### Weights
+</p>
 
-The checkpoints are hosted on Hugging Face at [VCLab-PolyU/VOVR](https://huggingface.co/VCLab-PolyU/VOVR). Download
-them into `weights/` from the repository root:
+## ⏰ Update
 
-```bash
-hf download VCLab-PolyU/VOVR --local-dir weights
-```
+- **2025.10.16**: We update [**an improved version**](https://drive.google.com/file/d/1C2TLERta3a-PkoMpqQhHoM_S54pNEASO/view?usp=drive_link) of DLoRAL. Thanks [@Feynman1999](https://github.com/Feynman1999) for the bug fixes!
+- **2025.09.18**: DLoRAL is accepted by **NIPS2025** 🎉
+- **2025.07.14**: [**Colab demo**](https://colab.research.google.com/drive/1QAEn4uFe4GNqlJbogxxhdGFhzMr3rfGm?usp=sharing) is available. ✨ **No local GPU or setup needed** - just upload and enhance!
+- **2025.07.08**: The inference code and pretrained weights are available.
+- **2025.06.24**: The project page is available, including a brief 2-minute explanation video, more visual results and relevant researches.
+- **2025.06.17**: The repo is released.
 
-All checkpoints are EMA weights only. Paths inside the configs are relative to the repository root, so the directory
-can be moved freely.
+:star: If DLoRAL is helpful to your videos or projects, please help star this repo. Thanks! :hugs:
 
-| File | Used by | Role |
-|---|---|---|
-| `weights/release/dit_g02_2k_ema.pt` | release | one-step GAN DiT (base weights + rank-32 LoRA) |
-| `weights/release/tae_bi_ema.pt` | release | TAE-bi, the lightweight LQ encoder |
-| `weights/release/lrdec_4k_ema.pt` | release | LR-conditioned TAE-bi decoder (default decoder) |
-| `weights/release/fcvae_ema.pt` | release | full Future Cache VAE decoder (`--decoder fc`) |
-| `weights/paper/dit_gan_4k_ema.pt`, `weights/paper/bivae_100k_ema.pt` | paper | paper DiT and BiVAE |
-| `weights/common/gmflow-*.pth` | paper | optical flow (UniMatch) |
+😊 You may also want to check our relevant works:
 
-## Inference
+1. **OSEDiff (NIPS2024)** [Paper](https://arxiv.org/abs/2406.08177) | [Code](https://github.com/cswry/OSEDiff/)  
 
-```bash
-# 4x super-resolution of one video, a directory of videos, or a directory of frame folders
-python inference.py --input input.mp4 --output_dir results/ --scale 4
+   Real-time Image SR algorithm that has been applied to the OPPO Find X8 series.
 
-# restoration without upscaling
-python inference.py --input input.mp4 --output_dir results/ --scale 1
+2. **PiSA-SR (CVPR2025)** [Paper](https://arxiv.org/pdf/2412.03017) | [Code](https://github.com/csslc/PiSA-SR) 
 
-# full Future Cache VAE decoder instead of the fast LR-conditioned decoder
-python inference.py --input input.mp4 --output_dir results/ --scale 4 --decoder fc
-```
+   Pioneering exploration of Dual-LoRA paradigm in Image SR.
+3. **TVT-SR (ICCV2025)** [Paper](https://arxiv.org/pdf/2507.20291) | [Code](https://github.com/Joyies/TVT)
+   
+   A compact VAE and compute-efficient UNet able to handle fine-grained structures.
 
-| Option | Default | Meaning |
-|---|---|---|
-| `--input` | required | a video file (`.mp4/.mov/.mkv/.avi`), a directory of videos, or a directory whose PNG sub-folders are frame sequences |
-| `--output_dir` | required | output directory |
-| `--scale` | 4 | upscaling factor; 1 restores at the input resolution |
-| `--decoder` | `lrdec` | `lrdec` = LR-conditioned TAE-bi decoder (about 2x faster end to end); `fc` = full Future Cache VAE decoder |
-| `--seed` | 0 | noise seed |
-| `--checkpoint` | release DiT | override the DiT weights |
+5. **Awesome Diffusion Models for Video Super-Resolution** [Repo](https://github.com/yjsunnn/Awesome-video-super-resolution-diffusion)
 
-Video inputs are written as `<output_dir>/<name>.mp4` (H.264, CRF 18, source frame rate); frame folders are written
-as PNGs with the same relative layout. `<output_dir>/test_results.json` records the options and the CUDA-synchronized
-time of every component per video. The same input, seed and options give bit-identical frames and byte-identical
-MP4 files.
+   A curated list of resources for Video Super-Resolution (VSR) using Diffusion Models.
 
-### How a video is processed
+## 👀 TODO
+- [x] Release inference code.
+- [x] Colab demo for convenient test.
+- [x] Release training code.
+- [ ] Release training data.
 
-- The whole LQ frame is upscaled bilinearly to the output size, reflect-padded to a multiple of 16, and encoded once
-  by TAE-bi. Frames are padded to 4n+1 with the last frame; both paddings are removed from the output.
-- The DiT runs on spatial tiles of 512x512 output pixels (its training resolution) with 128-pixel overlap. DINOv2
-  features are computed per tile, and tiles are blended with cosine weights in latent space and again in pixel space.
-- Inside each tile the DiT processes the latent sequence chunk by chunk with a temporal KV cache, so memory does not
-  grow with video length.
 
-`test_vsr_dit.py` exposes the lower-level options (tile size and overlap, number of frames, center-crop resolution,
-streaming vs one-shot VAE, PNG image inputs). Run it with the resolved release config, for example:
+## 🌟 Overview Framework
 
-```bash
-python test_vsr_dit.py --exp_args configs/release/dit_g02_2k.json \
-    --checkpoint weights/release/dit_g02_2k_ema.pt \
-    --lrdec_checkpoint weights/release/lrdec_4k_ema.pt --decoder lrdec --vae_mode stream \
-    --input_type video --input input.mp4 --output_dir results/ --scale 4 --tile_size 512 --tile_overlap 128
-```
+<p align="center">
 
-`configs/release/dit_g02_2k.json` stores `ae_checkpoint` and `tae_checkpoint` relative to the repository root, so run
-this command from the root (`inference.py` resolves those paths itself and works from any directory).
+<img src="assets/pipeline.svg" alt="DLoRAL Framework">
 
-### Speed and memory
+</p>
 
-Single A800-SXM4-80GB, inference time only (decoded RGB frames in, RGB frames out; model loading excluded), FC decoder
-("Full") vs LR-conditioned decoder ("Fast"):
+**Training**: A dynamic dual-stage training scheme alternates between optimizing temporal coherence (consistency stage) and refining high-frequency spatial details (enhancement stage) with smooth loss interpolation to ensure stability.
 
-| Input | Output | Frames | Full FPS | Fast FPS | Peak memory (GiB) |
-|---|---|---:|---:|---:|---:|
-| 640x480, x4 | 2560x1920 | 100 | 0.54 | 1.16 | 17.7 / 17.3 |
-| 512x1024, x1 | 512x1024 | 50 | 5.77 | 11.37 | 10.6 / 7.1 |
+**Inference**: During inference, both C-LoRA and D-LoRA are merged into the frozen diffusion UNet, enabling one-step enhancement of low-quality inputs into high-quality outputs.
 
-## Paper model
 
-```bash
-# UDM10 / SPMCS (x4) and RealVSR (x1): full-resolution 512 tiles with 128 overlap
-python inference.py --model paper --paper_mode tiled --input <dir> --output_dir <dir> --scale 4
+## 🔧 Dependencies and Installation
 
-# VideoLQ (x4): 512 output center crop, PNG frames
-python inference.py --model paper --paper_mode centercrop --input <dir> --output_dir <dir> --scale 4
-```
+1. Clone repo
+    ```bash
+    git clone https://github.com/yjsunnn/DLoRAL.git
+    cd DLoRAL
+    ```
 
-The paper model uses a BiVAE latent space, 21-frame windows with stride 18 and the seed stored in its config (42).
-`--save_format {png,mp4}` selects the output format in tiled mode.
+2. Install dependent packages
+    ```bash
+    conda create -n DLoRAL python=3.10 -y
+    conda activate DLoRAL
+    pip install -r requirements.txt
+    # mim install mmedit and mmcv
+    pip install openmim
+    mim install mmcv-full
+    pip install mmedit
+    ```
 
-## Release model
+3. Download Models 
+#### Dependent Models
+* [RAM](https://huggingface.co/spaces/xinyu1205/recognize-anything/blob/main/ram_swin_large_14m.pth) --> put into **/path/to/DLoRAL/preset/models/ram_swin_large_14m.pth**
+* [DAPE](https://drive.google.com/file/d/1KIV6VewwO2eDC9g4Gcvgm-a0LDI7Lmwm/view?usp=drive_link) --> put into **/path/to/DLoRAL/preset/models/DAPE.pth**
+* [Pretrained Weights](https://drive.google.com/file/d/1C2TLERta3a-PkoMpqQhHoM_S54pNEASO/view?usp=drive_link) --> put into **/path/to/DLoRAL/preset/models/checkpoints/model.pkl**
+  - If your goal is to reproduce the results from the paper, we recommend using this version of the [weights](https://drive.google.com/file/d/1ycreq0wxmqVUaN3ORQXJfCtqDyD7RlUV/view?usp=drive_link) instead.
 
-| Component | Details |
-|---|---|
-| Latent space | Future Cache VAE: 16 channels, 8x spatial and 4x temporal compression, causal with a short look-ahead |
-| LQ encoder | TAE-bi, a small streaming encoder producing the same latents as the Future Cache VAE encoder |
-| Condition | DINOv2-B block-8 patch tokens of the LQ frames, averaged per attention chunk |
-| DiT | 30 layers, width 1536, 12 heads; window-causal chunk attention `[2, 2, 2]` latents |
-| Distillation | one-step GAN on top of the 21-frame SFT model, LoRA rank 32; L1 + DISTS + DINOv3-ConvNeXt 2D GAN (0.2) + V-JEPA 2.1 3D GAN (1.0); 2000 steps, EMA |
-| Decoders | `lrdec`: TAE-bi decoder with multi-scale LQ injection, trained on the outputs of this DiT; `fc`: full Future Cache VAE decoder |
 
-## Repository layout
+Each path can be modified according to its own requirements, and the corresponding changes should also be applied to the command line and the code.
+
+## 🖼️ Quick Inference
+For Real-World Video Super-Resolution:
 
 ```
-inference.py            unified entry point (release / paper)
-test_vsr_dit.py         release inference backend (tiling, streaming, readers / writers, timing)
-models/                 WanVSRModel DiT and attention
-vae/                    Future Cache VAE
-tae_bi/                 TAE-bi and the LR-conditioned decoder
-vsr_common.py           DINOv2 condition, VAE loading, latent normalization
-flow_matching_vsr.py    flow-matching sampler
-lora_utils.py           LoRA injection
-paper/                  paper model inference backend
-configs/release/        release config
-third_party/unimatch/   UniMatch source (optical flow for the paper model)
-weights/                checkpoints
+python src/test_DLoRAL.py     \
+--pretrained_model_path yujingsun/stable-diffusion-2-1-base     \
+--ram_ft_path /path/to/DLoRAL/preset/models/DAPE.pth     \
+--ram_path '/path/to/DLoRAL/preset/models/ram_swin_large_14m.pth'     \
+--merge_and_unload_lora False     \
+--process_size 512     \
+--pretrained_model_name_or_path yujingsun/stable-diffusion-2-1-base     \
+--vae_encoder_tiled_size 4096     \
+--load_cfr     \
+--pretrained_path /path/to/DLoRAL/preset/models/checkpoints/model.pkl     \
+--stages 1     \
+-i /path/to/input_videos/     \
+-o /path/to/results
 ```
+
+## ⚙️ Training
+For Real-World Video Super-Resolution:
+
+```
+bash train_scripts.sh
+```
+
+Some key parameters and corresponding meaning:
+Param | Description | Example Value
+--- | --- | ---
+`--quality_iter` | Number of steps for the initial switch from consistency to quality stage | `5000`
+`--quality_iter_1_final` | Number of steps required to switch from the quality stage to the consistency stage | `13000`
+`--quality_iter_2` | Relative number of steps after `quality_iter_1_final` to switch back to the quality stage (actual switch happens at `quality_iter_1_final + quality_iter_2`) | `5000`
+`--lsdir_txt_path` | Dataset path for the first stage | `"/path/to/your/dataset"`
+`--pexel_txt_path` | Dataset path for the second stage | `"/path/to/your/dataset"`
+
+
+
+## 💬 Contact:
+If you have any problem (not only about DLoRAL, but also problems regarding to burst/video super-resolution), please feel free to contact me at yujingsun1999@gmail.com
+
+### Citations
+If our code helps your research or work, please consider citing our paper.
+The following are BibTeX references:
+
+```
+@misc{sun2025onestepdiffusiondetailrichtemporally,
+      title={One-Step Diffusion for Detail-Rich and Temporally Consistent Video Super-Resolution}, 
+      author={Yujing Sun and Lingchen Sun and Shuaizheng Liu and Rongyuan Wu and Zhengqiang Zhang and Lei Zhang},
+      year={2025},
+      eprint={2506.15591},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2506.15591}, 
+}
