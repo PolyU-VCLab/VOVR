@@ -41,16 +41,6 @@
 
 </p>
 
-<details>
-<summary><strong>▶ Watch the video comparison</strong> · 3 scenes · 59 s · Loops automatically</summary>
-
-<p align="center">
-  <img src="assets/vovr-demo.webp" width="896" alt="VOVR and four other methods compared on foliage, feathers, and moving license plates">
-</p>
-
-</details>
-
-[Full-resolution video (1080p, 30 fps, MP4)](assets/VideoDemo_VOVR_3cases_detail_24.62MB.mp4?raw=true)
 
 ## ⏰ Update
 
