@@ -79,7 +79,7 @@
 
 **Training**: The DiT is trained from scratch on **purely visual data**, without relying on pretrained text-to-image or text-to-video diffusion backbones. 
 
-**Inference**: Given an LQ video, VOVR performs **one-step** restoration guided entirely by visual conditions, recovering fine-grained details while maintaining temporal coherence and fidelity to the input, without requiring text prompts.
+**Inference**: Given an LQ video, VOVR performs **one-step** restoration guided entirely by visual conditions.
 
 
 ## 🔧 Dependencies and Installation
