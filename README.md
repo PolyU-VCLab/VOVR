@@ -15,7 +15,7 @@
 
 <div>
     <h4 align="center">
-        <a href="TBD_project" target='_blank'>
+        <a href="https://yjsunnn.github.io/VOVR-project/" target='_blank'>
         <img src="https://img.shields.io/badge/💡-Project%20Page-gold">
         </a>
         <!-- <a href="TBD_arxiv" target='_blank'>
