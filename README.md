@@ -101,7 +101,7 @@
 
 3. Download the pretrained weights
 
-   We recommend **VOVR-Fast** for your own videos. Run the following commands from the repository root to download the [weights](https://huggingface.co/VCLab-PolyU/VOVR/tree/main/release). It further accelerates the encoder/decoder and omits the motion condition based on the paper version.
+   We recommend **VOVR-Fast** for your own videos. Run the following commands from the repository root to download the [weights](https://huggingface.co/VCLab-PolyU/VOVR/tree/main/release). Specifically, it accelerates the encoder/decoder and omits the motion condition based on the paper version.
 
    ```bash
    pip install -U huggingface_hub
