@@ -17,7 +17,7 @@
 <div>
     <h4 align="center">
         <a href="https://yjsunnn.github.io/VOVR-project/" target="_blank"><img src="https://img.shields.io/badge/💡-Project%20Page-gold"></a>
-        <a href="https://huggingface.co/VCLab-PolyU/VOVR" target="_blank"><img src="https://img.shields.io/badge/Hugging%20Face-FFD21E.svg?logo=huggingface&logoColor=black" alt="Hugging Face"></a>
+        <a href="https://huggingface.co/VCLab-PolyU/VOVR" target="_blank"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-FFD21E" alt="Hugging Face"></a>
         <!-- <a href="TBD_arxiv" target="_blank"><img src="https://img.shields.io/badge/arXiv-2312.06640-b31b1b.svg"></a> -->
         <a href="https://github.com/yjsunnn/Awesome-video-super-resolution-diffusion" target="_blank"><img src="https://img.shields.io/badge/GitHub-Awesome--VSR--Diffusion-181717.svg?logo=github&logoColor=white"></a>
         <!-- <a href="TBD_huggingface" target="_blank"><img src="https://img.shields.io/badge/Colab%20Demo-F9AB00?style=flat&logo=googlecolab&logoColor=white"></a> -->
