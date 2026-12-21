@@ -21,7 +21,7 @@
         <!-- <a href="TBD_arxiv" target="_blank"><img src="https://img.shields.io/badge/arXiv-2312.06640-b31b1b.svg"></a> -->
         <a href="https://github.com/yjsunnn/Awesome-video-super-resolution-diffusion" target="_blank"><img src="https://img.shields.io/badge/GitHub-Awesome--VSR--Diffusion-181717.svg?logo=github&logoColor=white"></a>
         <!-- <a href="TBD_huggingface" target="_blank"><img src="https://img.shields.io/badge/Colab%20Demo-F9AB00?style=flat&logo=googlecolab&logoColor=white"></a> -->
-        <a href="https://github.com/yjsunnn/VOVR" target="_blank"><img src="https://visitor-badge.laobi.icu/badge?page_id=yjsunnn/VOVR"></a>
+        <a href="https://github.com/PolyU-VCLab/VOVR" target="_blank"><img src="https://visitor-badge.laobi.icu/badge?page_id=PolyU-VCLab/VOVR"></a>
     </h4>
 </div>
 
@@ -78,7 +78,7 @@
 
 1. Clone repo
     ```bash
-    git clone https://github.com/yjsunnn/VOVR.git
+    git clone https://github.com/PolyU-VCLab/VOVR.git
     cd VOVR
     ```
 
