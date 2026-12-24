@@ -141,3 +141,17 @@ python inference.py --model paper --paper_mode centercrop --input inputs/VideoLQ
 
 If you have any problem (not only about VOVR, but also problems regarding to burst/video super-resolution), please feel free to contact me at yujingsun1999@gmail.com.
 
+### Citations
+If our code helps your research or work, please consider citing our paper.
+The following are BibTeX references:
+
+```
+@misc{sun2026vovr,
+      title={VOVR: Effective Vision-Only Video Restoration}, 
+      author={Yujing Sun and Rongyuan Wu and Lingchen Sun and Shuaizheng Liu and Zhengqiang Zhang and Lei Zhang},
+      year={2026},
+      eprint={2612.37737},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.37737}, 
+}
