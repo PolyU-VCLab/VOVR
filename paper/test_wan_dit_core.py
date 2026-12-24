@@ -512,7 +512,6 @@ class VideoSuperResolutionTester:
 
         self.vae_only = bool(vae_only)
         if self.vae_only:
-            self.iqa_psnr = None
             self.iqa_musiq = None
             self.model = None
             self.meanflow = None
@@ -525,9 +524,6 @@ class VideoSuperResolutionTester:
             self.model_ae = build_autoencoder(self.vae_type, self.args, self.device)
             print("VAE loaded.")
         else:
-            self.iqa_psnr = pyiqa.create_metric(
-                "psnr", test_y_channel=True, color_space="ycbcr"
-            ).to(device)
             self.iqa_musiq = pyiqa.create_metric("musiq", device=device)
             self._load_models(checkpoint_path)
 
@@ -855,19 +851,13 @@ class VideoSuperResolutionTester:
             metrics = {}
             if return_metrics:
                 sr = sr_vid.squeeze(0) if sr_vid.dim() == 5 else sr_vid
-                lq = lq_vid.squeeze(0) if lq_vid.dim() == 5 else lq_vid
                 sr = sr.permute(1, 0, 2, 3).contiguous()
-                lq = lq.permute(1, 0, 2, 3).contiguous()
                 t_len = sr.size(0)
-                psnr_list, musiq_list = [], []
+                musiq_list = []
                 for t in range(t_len):
                     sr_01 = ((sr[t] + 1.0) / 2.0).clamp(0.0, 1.0).unsqueeze(0)
-                    lq_01 = ((lq[t] + 1.0) / 2.0).clamp(0.0, 1.0).unsqueeze(0)
-                    psnr_list.append(self.iqa_psnr(lq_01, sr_01).item())
                     musiq_list.append(self.iqa_musiq(sr_01).item())
-                metrics["psnr_per_frame"] = psnr_list
                 metrics["musiq_per_frame"] = musiq_list
-                metrics["psnr"] = sum(psnr_list) / t_len
                 metrics["musiq"] = sum(musiq_list) / t_len
             return sr_vid, metrics
 
@@ -1128,22 +1118,15 @@ class VideoSuperResolutionTester:
         metrics = {}
         if return_metrics:
             t0 = _time_now(device)
-            lq_full = lq_full_pad[:, :, :T_orig].float()
-
             sr = sr_full_vid.squeeze(0).permute(1, 0, 2, 3).contiguous()
-            lq = lq_full.squeeze(0).permute(1, 0, 2, 3).contiguous()
 
             T_eff = sr.shape[0]
-            psnr_list, musiq_list = [], []
+            musiq_list = []
             for t in range(T_eff):
                 sr_01 = ((sr[t] + 1.0) / 2.0).clamp(0.0, 1.0).unsqueeze(0)
-                lq_01 = ((lq[t] + 1.0) / 2.0).clamp(0.0, 1.0).unsqueeze(0)
-                psnr_list.append(self.iqa_psnr(lq_01, sr_01).item())
                 musiq_list.append(self.iqa_musiq(sr_01).item())
 
-            metrics["psnr_per_frame"] = psnr_list
             metrics["musiq_per_frame"] = musiq_list
-            metrics["psnr"] = sum(psnr_list) / T_eff
             metrics["musiq"] = sum(musiq_list) / T_eff
             timing["metrics"] += _elapsed_since(t0, device)
 
@@ -1215,7 +1198,7 @@ class VideoSuperResolutionTester:
             subdirs = organize_images_by_subdirs(image_files)
             print(f"Found {len(subdirs)} subdirectories with images")
 
-        all_metrics = {"psnr": [], "musiq": []}
+        all_metrics = {"musiq": []}
         all_timings = []
         processed_count = 0
 
@@ -1249,7 +1232,6 @@ class VideoSuperResolutionTester:
                         processed_count += 1
                         print(
                             f"Processed image: {grp[0]} -> {out_subdir} | "
-                            f"PSNR: {metrics.get('psnr', 0):.2f}, "
                             f"MUSIQ: {metrics.get('musiq', 0):.2f}"
                         )
                     except Exception as e:
@@ -1285,7 +1267,6 @@ class VideoSuperResolutionTester:
                         print(
                             f"Processed video: {subdir} ({T_total} frames, "
                             f"sliding window) -> {out_subdir} | "
-                            f"PSNR: {metrics.get('psnr', 0):.2f}, "
                             f"MUSIQ: {metrics.get('musiq', 0):.2f}"
                         )
                     except Exception as e:
@@ -1315,7 +1296,6 @@ class VideoSuperResolutionTester:
                             f"Processed video: {subdir} "
                             f"(first {len(frame_list)} frames) "
                             f"-> {out_subdir} | "
-                            f"PSNR: {metrics.get('psnr', 0):.2f}, "
                             f"MUSIQ: {metrics.get('musiq', 0):.2f}"
                         )
                     except Exception as e:
@@ -1331,7 +1311,6 @@ class VideoSuperResolutionTester:
                 for key, values in all_metrics.items()
             }
             print(f"\n=== Final Results (processed {processed_count} items) ===")
-            print(f"Average PSNR: {avg_metrics['psnr']:.3f}")
             print(f"Average MUSIQ: {avg_metrics['musiq']:.2f}")
 
             avg_timing = {}
