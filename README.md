@@ -137,6 +137,11 @@ python inference.py --model paper --paper_mode centercrop --input inputs/VideoLQ
 
 
 
+## License
+
+VOVR's original code and VOVR-authored model weights are released under the [MIT License](LICENSE). This includes redistribution of precision-converted copies of VOVR-authored weights, provided the copyright and license notices are retained. Third-party components and checkpoints remain subject to their original licenses; see [Third-party notices](THIRD_PARTY_NOTICES.md).
+
+
 ## 💬 Contact
 
 If you have any problem (not only about VOVR, but also problems regarding to burst/video super-resolution), please feel free to contact me at yujingsun1999@gmail.com.

@@ -1,4 +1,5 @@
 # Copyright 2024-2025 The Alibaba Wan Team Authors. All rights reserved.
+# Modified for VOVR. Upstream portions remain licensed under Apache-2.0.
 import torch
 
 try:

@@ -1,4 +1,5 @@
 # Copyright 2024-2025 The Alibaba Wan Team Authors. All rights reserved.
+# Modified for VOVR. Upstream portions remain licensed under Apache-2.0.
 """Wan2.2 DiT backbone for latent video super-resolution.
 
 Input  : cat([z_lq, z_t], dim=1)  [B, 2*z_dim, F, H, W]
